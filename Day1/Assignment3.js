@@ -77,5 +77,139 @@ switch(day){
     default: console.log('Invalid day');        
 }
 
+// Prime Number
+function isPrimeOrNot(number){
+    if(number <= 1){
+        return 1;
+    }
+    for(let i = 2; i <= Math.sqrt(number);i++){
+        if(number % i === 0){
+            return false;
+        }
+    }
+    return true;
+}
+console.log('Checking Prime Number Program');
+console.log(isPrimeOrNot(1));
+console.log(isPrimeOrNot(17));
+// Print even numbers 
 
+function evenNumbers(){
+    for(let i = 2; i <= 50; i+=2){
+        console.log(i);
+    }
+}
+console.log('Even Numbers from 1 to 50:');
+evenNumbers();
+
+// Multiplication table accepts a number and print from 1 to 10
+function multiply(number){
+    for(let i = 1; i <= 10; i++){
+        //console.log(i * number);
+        console.log(`${i} * ${number} = ${i * number}`);
+    }
+}
+console.log('Multiplication Program');
+multiply(10);
+
+// factorial number
+function factorial(number){
+    if(!Number.isSafeInteger(number) || number < 0){
+        return undefined;
+    }
+    if(number === 0 || number === 1){
+          return 1;
+    }
+    let result = 1;
+    for(let i = 2; i <= number; i++){
+        result = result * i;
+    }
+      return result;
+}
+console.log('Factorial Program');
+console.log(factorial(0));
+console.log(factorial(1));
+console.log(factorial(5));
+
+// count digits in the given number
+function countDigits(number){
+    if(!Number.isSafeInteger(number)){
+        return undefined;
+    }
+    number = Math.abs(number);
+
+    // zero has one digit
+    if(number === 0){
+        return 1;
+    }
+    let count = 0;
+    while( number > 0){
+        number = Math.floor(number/10);
+        count++;
+    }
+    return count;
+}
+console.log('count digits');
+console.log(countDigits(123987));
+console.log(countDigits(0));
+console.log(countDigits(100));
+
+// stop the loop at specific number
+// print 1 to 20, stop the loop at 10
+function loopGenerate(){
+    for(let i = 1; i <= 20; i++){
+        
+        console.log(i);
+        if(i === 10){
+            break;
+        }
+    }
+}
+console.log('Generate 1 to 20 and break at 10');
+loopGenerate();
+
+// skip even numbers, print numbers from 1 tp 20,
+// skip all even numbers , using the continue statement
+
+function skipEvenNumbers(){
+    for(let i = 1; i <= 20; i++){
+        if(i %2===0){
+            continue;
+        }
+        console.log(i);
+    }
+}
+console.log('Skip Even Numbers');
+skipEvenNumbers();
+
+//Print a 5 × 5 Star Pattern
+//Write a JavaScript program using nested loops to print a square containing 5 rows and 5 columns of stars.
+
+function fiveStarPattern(){
+    for(let i = 1; i <= 5; i++){
+        let row = "";
+        for(let j= 1; j <= 5; j++){
+            row+=  '*';
+        }
+        console.log(row);
+    }
+}
+console.log('Five star pattern');
+fiveStarPattern();
+
+// Decreasing Star Pattern
+//Problem Statement:
+//Write a JavaScript program using nested loops to print the following pattern:
+
+function fiveStarDecreasePattern(){
+    for(let i = 5; i >= 1; i--){
+        let row = "";
+        for(let j = 1; j <= i; j++){
+            row+='*';
+        }
+        console.log(row);
+    }
+}
+console.log('Five Star decreasing pattern');
+fiveStarDecreasePattern();
 
